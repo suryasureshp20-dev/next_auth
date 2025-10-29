@@ -43,6 +43,12 @@ class ApiClient {
       body: videoData,
     });
   }
+
+  async getMe() {
+    return this.fetch<{ id: string; name?: string | null; email?: string | null; image?: string | null }>(
+      "/auth/me"
+    );
+  }
 }
 
 export const apiClient = new ApiClient();

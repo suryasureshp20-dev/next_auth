@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { authOptions } from "@/lib/auth";
+import { getServerSession } from "next-auth";
 
 export async function GET() {
   // 1. Get the session object from the auth helper.
   //    This automatically reads the HttpOnly cookie.
-  const session = await authOptions();
+  const session = await getServerSession(authOptions);
 
   // 2. Check if the session is valid or if the user exists.
   if (!session || !session.user) {
